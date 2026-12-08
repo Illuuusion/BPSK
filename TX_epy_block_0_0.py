@@ -12,6 +12,7 @@ HEADER_SIZE = 16
 
 FLAG_LAST = 0x0001
 FLAG_FILE_INFO = 0x0002
+DATA_COPIES = 3
 
 
 class blk(gr.basic_block):
@@ -64,11 +65,7 @@ class blk(gr.basic_block):
         hdr_no_crc = struct.pack(
             HEADER_NO_CRC_FORMAT, SYNC, seq, len(payload), flags
         )
-        # Для служебных пакетов защищаем CRC32 и заголовок, и полезную нагрузку
-        if flags & (FLAG_FILE_INFO | FLAG_LAST):
-            crc = zlib.crc32(hdr_no_crc + payload) & 0xFFFFFFFF
-        else:
-            crc = zlib.crc32(hdr_no_crc) & 0xFFFFFFFF
+        crc = zlib.crc32(hdr_no_crc + payload) & 0xFFFFFFFF
         header = struct.pack(
             HEADER_FORMAT, SYNC, seq, len(payload), flags, crc
         )
@@ -79,7 +76,8 @@ class blk(gr.basic_block):
             payload = self.file.read(self.payload_size)
             if payload:
                 pkt = self._pack_frame(seq=self.seq, payload=payload, flags=0)
-                self.pending.extend(pkt)
+                # RX берёт первую копию с верной CRC и пропускает дубликаты.
+                self.pending.extend(pkt * DATA_COPIES)
                 self.seq += 1
                 self.packet_count += 1
                 self.total_payload += len(payload)

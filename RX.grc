@@ -418,6 +418,7 @@ blocks:
       import re
       import struct
       import sys
+      import tempfile
       import time
       import zlib
       from gnuradio import gr
@@ -469,6 +470,7 @@ blocks:
                       pass
               self.file = None
               self.filename = None
+              self.partial_path = None
               self.receiving = False
               self.start_time = None
               self.last_data_time = None
@@ -490,8 +492,10 @@ blocks:
 
           def _start_file(self, filename):
               os.makedirs(self.output_dir, exist_ok=True)
-              out_path = os.path.join(self.output_dir, filename)
-              self.file = open(out_path, "wb")
+              self.file = tempfile.NamedTemporaryFile(
+                  mode="wb", dir=self.output_dir, prefix=f"{filename}.", suffix=".part", delete=False
+              )
+              self.partial_path = self.file.name
               self.filename = filename
               self.receiving = True
               now = time.perf_counter()
@@ -522,8 +526,13 @@ blocks:
                   (self.lost_packets / total_expected * 100.0) if total_expected > 0 else 0.0
               )
 
-              status = "FINISHED (BY TIMEOUT)" if by_timeout else "COMPLETE"
-              print(f"[RX] <<< Transfer {status}: '{self.filename}'")
+              complete = not by_timeout and self.lost_packets == 0
+              if complete:
+                  os.replace(self.partial_path, os.path.join(self.output_dir, self.filename))
+                  print(f"[RX] <<< Transfer COMPLETE: '{self.filename}'")
+              else:
+                  reason = "timeout" if by_timeout else "missing packets"
+                  print(f"[RX] <<< Transfer INCOMPLETE ({reason}): '{self.partial_path}'")
               print(f"[RX] Time elapsed : {elapsed:.3f} s")
               print(
                   f"[RX] Data written : {self.total_payload} bytes "
@@ -534,15 +543,11 @@ blocks:
                   f"{self.lost_packets} lost ({loss_pct:.2f}%)"
               )
 
-              if self.lost_packets > 0 or self.corrupted_headers > 0:
-                  print(
-                      f"[RX] [!] WARNING: File contains corrupted or missing bits! "
-                      f"(CRC errors: {self.corrupted_headers}, "
-                      f"lost packets: {self.lost_packets}, "
-                      f"zero-padded: {self.zero_padded_bytes} bytes)"
-                  )
-              else:
-                  print("[RX] [OK] Data integrity: 100% (no corrupted bits detected).")
+              print(
+                  f"[RX] CRC errors: {self.corrupted_headers}, "
+                  f"lost packets: {self.lost_packets}, "
+                  f"zero-padded: {self.zero_padded_bytes} bytes"
+              )
 
               print(f"[RX] Average Speed: {speed_kbs:.2f} KB/s ({speed_kbps:.1f} kbps)")
               print("[RX] Waiting for next transmission...\n")
@@ -559,10 +564,7 @@ blocks:
               # Если передача оборвалась (не пришло ни одного FLAG_LAST), закрываем файл по таймауту
               if self.receiving and self.last_data_time is not None:
                   if (time.perf_counter() - self.last_data_time) > self.timeout_sec:
-                      if self.total_payload > 0 or self.lost_packets > 0:
-                          self._finish_file(by_timeout=True)
-                      else:
-                          self._reset_session()
+                      self._finish_file(by_timeout=True)
 
               while True:
                   sync_idx = self.buf.find(SYNC_BYTES)
@@ -598,17 +600,10 @@ blocks:
 
                   payload = bytes(self.buf[HEADER_SIZE:total_packet_len])
 
-                  # Проверка CRC32: поддерживаем как CRC только заголовка, так и CRC всего пакета
                   hdr_no_crc = self.buf[:12]
-                  crc_hdr_only = zlib.crc32(hdr_no_crc) & 0xFFFFFFFF
                   crc_full = zlib.crc32(hdr_no_crc + payload) & 0xFFFFFFFF
 
-                  if flags & (FLAG_FILE_INFO | FLAG_LAST):
-                      crc_valid = (rx_crc == crc_full)
-                  else:
-                      crc_valid = (rx_crc == crc_hdr_only) or (rx_crc == crc_full)
-
-                  if not crc_valid:
+                  if rx_crc != crc_full:
                       if self.receiving:
                           self.corrupted_headers += 1
                           print(
@@ -636,7 +631,7 @@ blocks:
 
                   # 2. Пакет конца файла (FLAG_LAST)
                   if flags & FLAG_LAST:
-                      if self.receiving:
+                      if self.receiving and seq > self.last_seq:
                           if self.last_seq >= 0 and seq > self.last_seq + 1:
                               missed = seq - self.last_seq - 1
                               pad_bytes = missed * self.last_payload_size
