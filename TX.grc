@@ -1,0 +1,618 @@
+options:
+  parameters:
+    author: ''
+    catch_exceptions: 'True'
+    category: '[GRC Hier Blocks]'
+    cmake_opt: ''
+    comment: ''
+    copyright: ''
+    description: ''
+    gen_cmake: 'On'
+    gen_linking: dynamic
+    generate_options: no_gui
+    hier_block_src_path: '.:'
+    id: TX
+    max_nouts: '0'
+    output_language: python
+    placement: (0,0)
+    qt_qss_theme: ''
+    realtime_scheduling: ''
+    run: 'True'
+    run_command: '{python} -u {filename}'
+    run_options: run
+    sizing_mode: fixed
+    thread_safe_setters: ''
+    title: Not titled yet
+    window_size: (1000,1000)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [8, 8.0]
+    rotation: 0
+    state: enabled
+
+blocks:
+- name: BPSK
+  id: variable_constellation
+  parameters:
+    comment: ''
+    const_points: '[-1, 1]'
+    dims: '1'
+    normalization: digital.constellation.AMPLITUDE_NORMALIZATION
+    npwr: '1.0'
+    precision: '8'
+    rot_sym: '2'
+    soft_dec_lut: None
+    sym_map: '[0, 1]'
+    type: bpsk
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [800, 8.0]
+    rotation: 0
+    state: enabled
+- name: filename1
+  id: variable
+  parameters:
+    comment: ''
+    value: '":kitten:"'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1000, 16.0]
+    rotation: 0
+    state: enabled
+- name: filename2
+  id: variable
+  parameters:
+    comment: ''
+    value: r'C:\Users\Kirill\Desktop\memnaya\kotik1.mp4'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1304, 16.0]
+    rotation: 0
+    state: enabled
+- name: filename3
+  id: variable
+  parameters:
+    comment: ''
+    value: r"C:\Users\Kirill\Desktop\memnaya\lain.jpg"
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1152, 16.0]
+    rotation: 0
+    state: enabled
+- name: filename4
+  id: variable
+  parameters:
+    comment: ''
+    value: r"C:\Users\Kirill\Downloads\ChromeSetup.exe"
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1456, 16.0]
+    rotation: 0
+    state: enabled
+- name: filename5
+  id: variable
+  parameters:
+    comment: ''
+    value: r"C:\Users\Kirill\Downloads\PlutoSDR-M2k-USB-Drivers.exe"
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1616, 16.0]
+    rotation: 0
+    state: enabled
+- name: freq
+  id: variable
+  parameters:
+    comment: ''
+    value: '2500000000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [488, 16.0]
+    rotation: 0
+    state: enabled
+- name: cc_enc
+  id: variable_cc_encoder_def
+  parameters:
+    comment: ''
+    framebits: 126*8
+    k: '7'
+    mode: fec.CC_TERMINATED
+    ndim: '0'
+    padding: 'False'
+    polys: '[79, 109]'
+    rate: '2'
+    state_start: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [624, 8.0]
+    rotation: 0
+    state: enabled
+- name: samp_rate
+  id: variable
+  parameters:
+    comment: ''
+    value: '3000000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [184, 16.0]
+    rotation: 0
+    state: enabled
+- name: sps
+  id: variable
+  parameters:
+    comment: ''
+    value: '4'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [416, 16.0]
+    rotation: 0
+    state: enabled
+- name: squelch_thresh
+  id: variable
+  parameters:
+    comment: ''
+    value: '-35.0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [304, 16.0]
+    rotation: 0
+    state: enabled
+- name: blocks_multiply_const_vxx_0
+  id: blocks_multiply_const_vxx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    const: '0.5'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [872, 392.0]
+    rotation: 0
+    state: enabled
+- name: blocks_repack_bits_bb_0
+  id: blocks_repack_bits_bb
+  parameters:
+    affinity: ''
+    alias: ''
+    align_output: 'False'
+    comment: ''
+    endianness: gr.GR_LSB_FIRST
+    k: '8'
+    l: '1'
+    len_tag_key: '""'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [208, 240.0]
+    rotation: 0
+    state: enabled
+- name: blocks_stream_to_tagged_stream_0_0
+  id: blocks_stream_to_tagged_stream
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    len_tag_key: '"packet_len"'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    packet_len: '32'
+    type: byte
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [736, 160.0]
+    rotation: 0
+    state: enabled
+- name: blocks_stream_to_tagged_stream_0_1
+  id: blocks_stream_to_tagged_stream
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    len_tag_key: '"packet_len"'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    packet_len: cc_enc.get_output_size()
+    type: byte
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [736, 240.0]
+    rotation: 0
+    state: enabled
+- name: blocks_tagged_stream_mux_0
+  id: blocks_tagged_stream_mux
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    lengthtagname: packet_len
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    ninputs: '2'
+    tag_preserve_head_pos: '0'
+    type: byte
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [992, 200.0]
+    rotation: 0
+    state: enabled
+- name: blocks_vector_source_x_0
+  id: blocks_vector_source_x
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    repeat: 'True'
+    tags: '[]'
+    type: byte
+    vector: (1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 1, 0, 1, 0,
+      1, 1, 1, 1, 0, 0, 0, 0, 1)
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [16, 152.0]
+    rotation: 0
+    state: enabled
+- name: digital_chunks_to_symbols_xx_0
+  id: digital_chunks_to_symbols_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    dimension: '1'
+    in_type: byte
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_ports: '1'
+    out_type: complex
+    symbol_table: '[-1+0j, 1+0j]'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [472, 384.0]
+    rotation: 0
+    state: enabled
+- name: digital_diff_encoder_bb_0
+  id: digital_diff_encoder_bb
+  parameters:
+    affinity: ''
+    alias: ''
+    coding: digital.DIFF_DIFFERENTIAL
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    modulus: '2'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [216, 368.0]
+    rotation: 0
+    state: enabled
+- name: digital_scrambler_bb_0
+  id: digital_scrambler_bb
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    len: '7'
+    mask: '0x8A'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    seed: '0x7F'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [392, 232.0]
+    rotation: 0
+    state: enabled
+- name: epy_block_0_0
+  id: epy_block
+  parameters:
+    _source_code: |
+      import os
+      import struct
+      import time
+      import zlib
+      from gnuradio import gr
+      import numpy as np
+
+      SYNC = 0xDEADBEEF
+      HEADER_FORMAT = "<I I H H I"  # sync (4B), seq (4B), len (2B), flags (2B), crc32 (4B)
+      HEADER_NO_CRC_FORMAT = "<I I H H"
+      HEADER_SIZE = 16
+
+      FLAG_LAST = 0x0001
+      FLAG_FILE_INFO = 0x0002
+
+
+      class blk(gr.basic_block):
+
+          def __init__(
+              self,
+              filepath=":example:",
+              payload_size=1024,
+          ):
+              gr.basic_block.__init__(
+                  self, name="File Packet Source", in_sig=None, out_sig=[np.int8]
+              )
+              if filepath == ":kitten:":
+                  filepath = os.path.join(os.path.dirname(__file__), "assets", "kitten.jpg")
+              elif filepath == ":example:":
+                  filepath = os.__file__
+              elif not os.path.isfile(filepath):
+                  print(f"[TX] File not found: {filepath}. Sending the example file {os.__file__}.")
+                  filepath = os.__file__
+
+              self.filepath = filepath
+              self.payload_size = payload_size
+
+              self.file = open(filepath, "rb")
+              self.filename = os.path.basename(filepath).encode("utf-8")
+              self.file_size = os.path.getsize(filepath)
+
+              self.seq = 0
+              self.packet_count = 0
+              self.total_payload = 0
+              self.start_time = None
+              self.stage = "DATA"
+
+              # 1. Преамбула: 4032 байта (кратна 126 байтам кадра FEC) для захвата АРУ и петель
+              self.pending = bytearray(b"\xAA" * 4032)
+
+              # 2. Дублируем пакет с именем файла 3 раза для надёжного старта на RX
+              info_pkt = self._pack_frame(
+                  seq=0, payload=self.filename, flags=FLAG_FILE_INFO
+              )
+              for _ in range(3):
+                  self.pending.extend(info_pkt)
+
+              self.seq = 1
+              print(
+                  f"[TX] Ready to transmit: '{os.path.basename(filepath)}' ({self.file_size} bytes)"
+              )
+
+          def _pack_frame(self, seq, payload, flags):
+              hdr_no_crc = struct.pack(
+                  HEADER_NO_CRC_FORMAT, SYNC, seq, len(payload), flags
+              )
+              # Для служебных пакетов защищаем CRC32 и заголовок, и полезную нагрузку
+              if flags & (FLAG_FILE_INFO | FLAG_LAST):
+                  crc = zlib.crc32(hdr_no_crc + payload) & 0xFFFFFFFF
+              else:
+                  crc = zlib.crc32(hdr_no_crc) & 0xFFFFFFFF
+              header = struct.pack(
+                  HEADER_FORMAT, SYNC, seq, len(payload), flags, crc
+              )
+              return header + payload
+
+          def _fill_next_chunk(self):
+              if self.stage == "DATA":
+                  payload = self.file.read(self.payload_size)
+                  if payload:
+                      pkt = self._pack_frame(seq=self.seq, payload=payload, flags=0)
+                      self.pending.extend(pkt)
+                      self.seq += 1
+                      self.packet_count += 1
+                      self.total_payload += len(payload)
+                  else:
+                      self.file.close()
+                      self.file = None
+
+                      # Файл прочитан — отправляем 5 пакетов конца передачи (FLAG_LAST)
+                      eof_pkt = self._pack_frame(
+                          seq=self.seq, payload=b"", flags=FLAG_LAST
+                      )
+                      for _ in range(5):
+                          self.pending.extend(eof_pkt)
+
+                      # Постамбула: 32760 байт (260 кадров FEC), чтобы протолкнуть данные через
+                      # CC Encoder, Tagged Stream Mux, RRC фильтр и буферы HackRF
+                      self.pending.extend(b"\x55" * 32760)
+                      self.stage = "FLUSHING"
+
+                      elapsed = time.perf_counter() - self.start_time
+                      print(
+                          f"[TX] File read complete ({self.packet_count} pkts, "
+                          f"{self.total_payload} bytes in {elapsed:.2f} s). Flushing SDR buffers..."
+                      )
+
+          def general_work(self, input_items, output_items):
+              out = output_items[0]
+              produced = 0
+
+              if self.start_time is None:
+                  self.start_time = time.perf_counter()
+
+              while produced < len(out):
+                  if not self.pending and self.stage == "DATA":
+                      self._fill_next_chunk()
+
+                  if self.pending:
+                      n = min(len(self.pending), len(out) - produced)
+                      out[produced : produced + n] = np.frombuffer(
+                          self.pending[:n], dtype=np.int8
+                      )
+                      del self.pending[:n]
+                      produced += n
+                  else:
+                      break
+
+              if produced > 0:
+                  return produced
+
+              # Когда весь файл и постамбула отданы в граф, ждём опустошения буфера HackRF и выходим
+              if self.stage == "FLUSHING" and not self.pending:
+                  time.sleep(0.4)
+                  print("[TX] Transmission finished cleanly. Stopping TX flowgraph.")
+                  self.stage = "DONE"
+                  return -1
+
+              return -1
+    affinity: ''
+    alias: '"File Packet Source"'
+    comment: ''
+    filepath: filename1
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    payload_size: '1024'
+  states:
+    _io_cache: ('File Packet Source', 'blk', [('filepath', "':example:'"), ('payload_size', '1024')], [], [('0', 'byte', 1)], '', ['filepath', 'payload_size'])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [16, 240.0]
+    rotation: 0
+    state: enabled
+- name: fec_extended_encoder_0
+  id: fec_extended_encoder
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    encoder_list: cc_enc
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    puncpat: '''11'''
+    threadtype: ordinary
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [520, 232.0]
+    rotation: 0
+    state: enabled
+- name: root_raised_cosine_filter_0_0
+  id: root_raised_cosine_filter
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha: '0.35'
+    comment: ''
+    decim: '1'
+    gain: sps
+    interp: sps
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    ntaps: 11*sps
+    samp_rate: samp_rate
+    sym_rate: samp_rate/sps
+    type: interp_fir_filter_ccf
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [664, 352.0]
+    rotation: 0
+    state: enabled
+- name: soapy_hackrf_sink_0
+  id: soapy_hackrf_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    amp: 'False'
+    bandwidth: samp_rate
+    center_freq: freq
+    comment: ''
+    dev_args: ''
+    samp_rate: samp_rate
+    type: fc32
+    vga: '16'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1032, 400.0]
+    rotation: 0
+    state: enabled
+- name: virtual_sink_0
+  id: virtual_sink
+  parameters:
+    alias: ''
+    comment: ''
+    stream_id: to modulation
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1216, 208.0]
+    rotation: 0
+    state: enabled
+- name: virtual_source_0
+  id: virtual_source
+  parameters:
+    alias: ''
+    comment: ''
+    stream_id: to modulation
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [16, 376.0]
+    rotation: 0
+    state: enabled
+
+connections:
+- [blocks_multiply_const_vxx_0, '0', soapy_hackrf_sink_0, '0']
+- [blocks_repack_bits_bb_0, '0', digital_scrambler_bb_0, '0']
+- [blocks_stream_to_tagged_stream_0_0, '0', blocks_tagged_stream_mux_0, '0']
+- [blocks_stream_to_tagged_stream_0_1, '0', blocks_tagged_stream_mux_0, '1']
+- [blocks_tagged_stream_mux_0, '0', virtual_sink_0, '0']
+- [blocks_vector_source_x_0, '0', blocks_stream_to_tagged_stream_0_0, '0']
+- [digital_chunks_to_symbols_xx_0, '0', root_raised_cosine_filter_0_0, '0']
+- [digital_diff_encoder_bb_0, '0', digital_chunks_to_symbols_xx_0, '0']
+- [digital_scrambler_bb_0, '0', fec_extended_encoder_0, '0']
+- [epy_block_0_0, '0', blocks_repack_bits_bb_0, '0']
+- [fec_extended_encoder_0, '0', blocks_stream_to_tagged_stream_0_1, '0']
+- [root_raised_cosine_filter_0_0, '0', blocks_multiply_const_vxx_0, '0']
+- [virtual_source_0, '0', digital_diff_encoder_bb_0, '0']
+
+metadata:
+  file_format: 1
+  grc_version: 3.10.12.0
